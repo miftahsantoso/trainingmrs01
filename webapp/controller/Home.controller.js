@@ -1,10 +1,74 @@
 sap.ui.define([
-    "sap/ui/core/mvc/Controller"
-], (Controller) => {
+    "trainingmrs01/controller/BaseController",
+    'sap/ui/model/Filter',
+    "sap/ui/model/FilterType",
+    'sap/ui/model/FilterOperator',
+    
+], (Controller, Filter, FilterType, FilterOperator) => {
     "use strict";
 
     return Controller.extend("trainingmrs01.controller.Home", {
         onInit() {
-        }
+            //Create global variables with  this.<<variablename>>
+
+            //get Model Flight refere to manifest 'model' name
+            this.modelFlight = this.getModel("flight");
+
+            //set global variable with get control with this.byId("")
+            this.viewHome = this.getView();
+            this.tableCarrier = this.byId('carrierTable');
+            this.filterBar = this.byId("filterBar");
+            this.filterCarrierId = this.byId("filterCarrierId");
+            this.expandedLabel = this.byId("expandedLabel");
+            this.snappedLabel = this.byId("snappedLabel");
+            this.busyDialog  = this.byId("carrierBusyDialog");
+        },
+
+        /**
+         * Function Event on Filter 
+         * @param {sap.ui.base.Event} Control Event
+         * This event is fired when the Go button is pressed.
+         * @private
+        **/
+        onFilter: function (oEvent) {
+            //Array for all the filters
+            let keyFilters = [];
+            //Populate all input filter 
+            let searchQuery = this.byId("searchCarrier").getValue();
+            //Filter Currency is a MultiCombobox so the results will be an array
+            let filterCurrency = this.byId('filterCurrency').getSelectedKeys();
+            //Search Query Validate and Push  into keyFilters
+            if (searchQuery.length > 0) {
+                let searchFilter = [];
+                if (searchQuery.length <= 2) {
+                    searchFilter.push(new Filter("CarrierId", FilterOperator.Contains, searchQuery.toUpperCase()));
+                }
+                searchFilter.push(new Filter("Name", FilterOperator.Contains, searchQuery));
+                keyFilters.push(
+                    new Filter({
+                        filters: searchFilter,
+                        and: false, // Use 'or' logic for multiple status selections
+                    })
+                );
+            }
+            //Filter Currency Validation and Push into keyFIlters
+            if (filterCurrency.length > 0) {
+                if (filterCurrency[0] != "") {
+                    var currencyFilters = filterCurrency.map((key) => new Filter("CurrencyCode", FilterOperator.EQ, key));
+                    keyFilters.push(
+                        new Filter({
+                            filters: currencyFilters,
+                            and: false, // Use 'or' logic for multiple status selections
+                        })
+                    );
+                }
+            }
+            let allFilter = new Filter({
+                filters: keyFilters,
+                and: true,
+            })
+            this.tableCarrier.getBinding("items").filter(allFilter);
+            this.tableCarrier.setShowOverlay(false);
+        },
     });
 });

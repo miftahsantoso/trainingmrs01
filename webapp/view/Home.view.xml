@@ -47,7 +47,7 @@
                             >
                                 <fb:control>
                                     <SearchField
-                                        id="SearchCarrier"
+                                        id="searchCarrier"
                                         showSearchButton="false"
                                         search=".onSelectionChange"
                                     />
