@@ -95,12 +95,34 @@
           "target": [
             "TargetHome"
           ]
+        },
+        {
+          "name": "CarrierCreate",
+          "pattern": "CarrierCreate",
+          "target": [
+            "CarrierCreate"
+          ]
+        },
+        {
+          "name": "CarrierDetail",
+          "pattern": "CarrierDetail/{carrier}",
+          "target": [
+            "CarrierDetail"
+          ]
         }
       ],
       "targets": {
         "TargetHome": {
           "id": "Home",
           "name": "Home"
+        },
+        "CarrierCreate": {
+          "id": "CarrierCreate",
+          "name": "CarrierCreate"
+        },
+        "CarrierDetail": {
+          "id": "CarrierDetail",
+          "name": "CarrierDetail"
         }
       }
     },

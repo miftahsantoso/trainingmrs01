@@ -70,5 +70,14 @@ sap.ui.define([
             this.tableCarrier.getBinding("items").filter(allFilter);
             this.tableCarrier.setShowOverlay(false);
         },
+
+        /**
+         * Event handler on button Add pressed
+         * Navigate to Create Carrier Page
+         * @private
+        */
+        onCarrierAdd: function () {
+            this.getRouter().navTo("CarrierCreate");
+        },
     });
 });
